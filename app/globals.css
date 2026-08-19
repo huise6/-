@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #20201e;
+  --muted: #8c8b85;
+  --paper: #f5f3ee;
+  --line: #dedbd2;
+  --wine: #9c2d3c;
+  --lime: #ceda48;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Arial, "PingFang SC", sans-serif; letter-spacing: .01em; }
+  button { cursor: pointer; font: inherit; }
+  button:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+}
+
+@layer components {
+  .app { @apply grid min-h-screen; grid-template-columns: 250px minmax(500px, 1fr) 320px; grid-template-rows: 76px 1fr; }
+  .siteHeader { @apply col-span-full flex items-center gap-[30px] border-b px-[30px]; border-color: var(--line); background: #f9f8f4; }
+  .brand { @apply text-[22px] font-extrabold tracking-[-.07em]; }
+  .brand span { @apply font-normal italic tracking-[-.08em]; font-family: Georgia, serif; }
+  .season { @apply border-l pl-[30px] text-[10px] leading-normal; border-color: var(--line); color: var(--muted); }
+  .topNav { @apply ml-auto flex gap-[26px] text-xs; }
+  .topNav button { color: var(--muted); }
+  .topNav button.active { @apply font-bold; color: var(--ink); }
+  .avatar { @apply ml-[15px] size-8 rounded-full; background: linear-gradient(135deg, #b46e5a, #28272a); }
+  .sidebar { @apply flex flex-col border-r px-5 py-[27px]; border-color: var(--line); background: #f8f7f2; }
+  .newButton { @apply mb-8 flex justify-between rounded-[3px] px-[13px] py-[13px] text-left text-xs text-white; background: var(--ink); }
+  .sectionLabel { @apply mb-[13px] text-[10px] tracking-[.12em]; color: var(--muted); }
+  .quickLabel { @apply mt-7; }
+  .project { @apply my-0.5 flex w-full items-center gap-2.5 rounded-[3px] px-2.5 py-3 text-left text-xs transition duration-200 hover:translate-x-0.5 hover:bg-[#eceae3]; }
+  .project.active { @apply bg-[#e8e6df] font-bold; }
+  .dot { @apply size-[7px] shrink-0 rounded-full; }
+  .bottomNote { @apply mt-auto border-t pt-[18px] text-[11px] leading-relaxed; border-color: var(--line); color: var(--muted); }
+  .bottomNote b { color: #393835; }
+  main { @apply flex min-w-0 flex-col; }
+  .workspaceHead { @apply flex h-[76px] items-center gap-5 border-b px-8; border-color: var(--line); }
+  .workspaceHead h1 { @apply m-0 text-[25px] font-normal italic; font-family: Georgia, serif; }
+  .workspaceHead small { @apply text-[11px]; color: var(--muted); }
+  .workspaceActions { @apply ml-auto flex gap-2.5; }
+  .tinyButton { @apply rounded-[3px] border px-3 py-2 text-[11px]; border-color: var(--line); }
+  .tinyButton.dark { @apply border-transparent text-white; background: var(--wine); }
+  .canvas { @apply relative flex flex-1 items-center justify-center overflow-hidden; background-color: #eeece6; background-image: linear-gradient(#e3e0d8 1px, transparent 1px), linear-gradient(90deg, #e3e0d8 1px, transparent 1px); background-size: 24px 24px; }
+  .canvas::before { content: "SPRING / SUMMER 2026"; @apply absolute left-[30px] top-7 text-[10px] tracking-[.15em]; color: #aaa79e; }
+  .canvas::after { content: "01 / 04"; @apply absolute bottom-[25px] right-[30px] text-[11px]; color: #aaa79e; }
+  .artboard { @apply relative min-h-[450px] overflow-hidden bg-[#faf9f4] shadow-[0_20px_45px_#a9a79d70]; width: min(500px, 70%); height: min(610px, 78%); }
+  .artboard::after { content: ""; @apply pointer-events-none absolute inset-0 border border-white/60; }
+  .generatedLook { @apply object-cover object-[center_45%] transition-[filter] duration-300; }
+  .artboardTitle { @apply absolute left-[30px] top-[27px] z-[2] text-[10px] tracking-[.16em]; }
+  .scribble { @apply absolute z-[2] whitespace-pre-line text-base italic text-[#625b52] [text-shadow:0_1px_8px_#fff]; font-family: Georgia, serif; }
+  .note1 { @apply right-[38px] top-[65px] -rotate-[7deg]; }
+  .note2 { @apply bottom-[61px] left-[38px] rotate-[4deg]; }
+  .pin { @apply absolute size-[13px] rounded-full border-[3px] border-[#f8f7f2] shadow-[0_1px_5px_#777]; background: var(--lime); }
+  .pin.one { @apply left-[151px] top-[225px]; } .pin.two { @apply left-[62px] top-[164px]; }
+  .rightbar { @apply overflow-auto border-l; border-color: var(--line); background: #f8f7f2; }
+  .panel { @apply border-b px-[22px] py-[25px]; border-color: var(--line); }
+  .panel h2 { @apply mb-[18px] flex justify-between text-xs font-bold; }
+  .panel h2 span { @apply font-normal; color: var(--muted); }
+  .silhouettes { @apply grid grid-cols-3 gap-[9px]; }
+  .sil { @apply flex h-[76px] items-center justify-center border bg-[#f3f1eb]; border-color: var(--line); }
+  .sil.active { @apply border-2 bg-white; border-color: var(--ink); }
+  .miniDress { @apply h-12 w-[27px]; background: var(--ink); clip-path: polygon(30% 0,70% 0,80% 15%,100% 100%,0 100%,20% 15%); }
+  .miniDress.column { @apply h-[50px] w-[22px]; clip-path: polygon(24% 0,76% 0,90% 20%,76% 100%,24% 100%,10% 20%); }
+  .miniDress.volume { @apply h-12 w-[31px] rounded-t-full rounded-b-[4px] border-2 bg-transparent; border-color: var(--ink); clip-path: none; }
+  .swatches { @apply grid grid-cols-5 gap-[9px]; }
+  .swatch { @apply aspect-square w-full rounded-full border-2 border-transparent shadow-[inset_0_0_0_1px_#00000015]; }
+  .swatch.active { border-color: var(--ink); box-shadow: 0 0 0 2px #f8f7f2, 0 0 0 3px var(--ink); }
+  .materials { @apply flex gap-[9px]; }
+  .material { @apply size-[54px] rounded-[3px] border border-transparent; background-size: 8px 8px; }
+  .material.active { @apply border-2; border-color: var(--ink); }
+  .materialSilk { background-color: #b62f42; background-image: linear-gradient(45deg,#ffffff12 25%,transparent 25%,transparent 75%,#ffffff12 75%); }
+  .materialLinen { background-color: #dec6aa; background-image: repeating-linear-gradient(90deg,#a98b6d 0 1px,transparent 1px 4px); }
+  .materialTweed { background: repeating-linear-gradient(45deg,#262928 0 2px,#6f706b 2px 4px); }
+  .materialKnit { background-color: #556c7a; background-image: radial-gradient(#b6c4bf 1px,transparent 1px); }
+  .sliderRow { @apply mt-3.5 flex items-center gap-3 text-[11px]; color: var(--muted); }
+  .sliderRow input { @apply flex-1; accent-color: var(--wine); }
+  .layers { @apply flex flex-col gap-2.5; }
+  .layer { @apply flex items-center gap-2.5 bg-[#efede7] p-[11px] text-[11px]; }
+  .eye { @apply text-[15px]; color: var(--muted); } .drag { @apply ml-auto; }
+}
+
+@media (max-width: 950px) {
+  .app { grid-template-columns: 200px 1fr; }
+  .rightbar { display: none; }
+  .artboard { width: 78%; }
+}
+
+@media (max-width: 620px) {
+  .app { display: block; }
+  .sidebar, .season, .topNav { display: none; }
+  .siteHeader { padding-inline: 18px; height: 76px; }
+  .workspaceHead { padding-inline: 18px; }
+  .workspaceHead small { display: none; }
+  .artboard { width: 88%; height: 70vh; }
+  .canvas { height: calc(100vh - 152px); }
+}
